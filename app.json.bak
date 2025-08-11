@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "TestFont",
+    "slug": "testfont",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "bundleIdentifier": "com.yourcompany.testfont"
+    },
+    "android": {
+      "package": "com.yourcompany.testfont"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-notifications"
+    ],
+    "extra": {
+      "eas": { "projectId": "<VENDOS_UUID_EAS_KETU>" }
+    }
+  }
+}

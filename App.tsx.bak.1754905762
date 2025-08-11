@@ -1,0 +1,32 @@
+import { useFonts } from 'expo-font';
+import React from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import { AuthProvider } from './src/context/AuthContext';
+import { ThemeProvider } from './src/context/ThemeContext';
+import { NotificationProvider } from './src/context/NotificationContext';
+import MainNavigator from './src/navigation/MainNavigator';
+import './src/config/i18n';
+
+export default function App() {
+  return (
+  const [fontsLoaded, fontError] = useFonts({
+    'Inter-Regular': require('./assets/fonts/Inter-Regular.ttf'),
+    'Inter-Bold': require('./assets/fonts/Inter-Bold.ttf'),
+  });
+  if (fontError) console.warn('[fonts] error', fontError);
+    <SafeAreaProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <NotificationProvider>
+            <NavigationContainer>
+              <StatusBar style="auto" />
+              <MainNavigator />
+            </NavigationContainer>
+          </NotificationProvider>
+        </ThemeProvider>
+      </AuthProvider>
+    </SafeAreaProvider>
+  );
+}

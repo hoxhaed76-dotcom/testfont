@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "TestFont",
+    "slug": "testfont",
+    "scheme": "testfont",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0F1E"
+    },
+    "ios": {
+      "bundleIdentifier": "com.yourcompany.testfont"
+    },
+    "android": {
+      "package": "com.yourcompany.testfont"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-notifications"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "7ecdc7aa-8bd4-4ef2-94bd-0684d58b2825"
+      }
+    }
+  }
+}

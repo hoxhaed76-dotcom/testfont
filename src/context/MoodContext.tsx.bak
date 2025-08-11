@@ -1,0 +1,27 @@
+import React, { createContext, useContext, useState, ReactNode } from 'react';
+
+type Mood = 'happy' | 'panic' | 'fear' | 'neutral' | 'sad' | 'bored' | 'inlove';
+
+type MoodCtx = {
+  mood: Mood;
+  setMood: (m: Mood) => void;
+  note?: string;
+  setNote: (n?: string) => void;
+};
+
+const Ctx = createContext<MoodCtx | undefined>(undefined);
+
+export const MoodProvider = ({ children }: { children: ReactNode }) => {
+  const [mood, setMood] = useState<Mood>('neutral');
+  const [note, setNote] = useState<string | undefined>(undefined);
+
+  return <Ctx.Provider value={{ mood, setMood, note, setNote }}>{children}</Ctx.Provider>;
+};
+
+export const useMood = () => {
+  const ctx = useContext(Ctx);
+  if (!ctx) throw new Error('useMood must be used within MoodProvider');
+  return ctx;
+};
+
+export default MoodProvider;

@@ -1,0 +1,36 @@
+import React from 'react';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+
+export default function HomeScreen() {
+  const nav = useNavigation<any>();
+  const { t } = useTranslation();
+
+  return (
+    <View style={styles.container}>
+      <Pressable style={styles.card} onPress={() => navigation.navigate('Map',{ focus:'pulse' })}>
+        <Text style={styles.title}>{t('home.pulseTitle')}</Text>
+        <Text style={styles.subtitle}>{t('home.pulseSubtitle')}</Text>
+      </Pressable>
+
+      <Pressable style={styles.card} onPress={() => navigation.navigate('Map',{ focus:'emo' })}>
+        <Text style={styles.title}>{t('home.emoTitle')}</Text>
+        <Text style={styles.subtitle}>{t('home.emoSubtitle')}</Text>
+      </Pressable>
+
+      <Pressable style={styles.cta} onPress={() => nav.navigate('CreateNotificationModal')}>
+        <Text style={styles.ctaText}>{t('home.share')}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 16, gap: 16 },
+  card: { borderRadius: 16, padding: 16, backgroundColor: '#fff', shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
+  title: { fontSize: 22, fontWeight: '700' },
+  subtitle: { marginTop: 6, fontSize: 15, color: '#626262' },
+  cta: { marginTop: 8, borderRadius: 28, backgroundColor: '#1E63FF', paddingVertical: 16, alignItems: 'center' },
+  ctaText: { color: '#fff', fontSize: 17, fontWeight: '700' }
+});

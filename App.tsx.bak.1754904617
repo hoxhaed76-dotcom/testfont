@@ -1,0 +1,26 @@
+import React from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import { AuthProvider } from './src/context/AuthContext';
+import { ThemeProvider } from './src/context/ThemeContext';
+import { NotificationProvider } from './src/context/NotificationContext';
+import MainNavigator from './src/navigation/MainNavigator';
+import './src/config/i18n';
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <NotificationProvider>
+            <NavigationContainer>
+              <StatusBar style="auto" />
+              <MainNavigator />
+            </NavigationContainer>
+          </NotificationProvider>
+        </ThemeProvider>
+      </AuthProvider>
+    </SafeAreaProvider>
+  );
+}

@@ -1,0 +1,14 @@
+{
+  "home": {
+    "pulseTitle": "Zone Pulse",
+    "pulseSubtitle": "Tap to view pulse zone on map",
+    "emoTitle": "Emo Zone",
+    "emoSubtitle": "Tap to view your emotion zone",
+    "share": "Share how you feel"
+  },
+  "settings": {
+    "language": "Language",
+    "darkMode": "Dark mode",
+    "contacts": "Contacts"
+  }
+}

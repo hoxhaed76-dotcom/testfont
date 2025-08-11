@@ -1,0 +1,75 @@
+import React, { useEffect, useRef, useState } from 'react';
+import MapView, { Circle, Region } from 'react-native-maps';
+import * as Location from 'expo-location';
+import { View, Pressable, Text, StyleSheet } from 'react-native';
+import { useRoute, useNavigation } from '@react-navigation/native';
+
+type Highlight =
+  | { type: 'pulse' | 'emo'; radius: number; color: string }
+  | undefined;
+
+export default function MapScreen() {
+  const route = useRoute<any>();
+  const nav = useNavigation<any>();
+  const highlight: Highlight = route.params?.highlight;
+
+  const mapRef = useRef<MapView>(null);
+  const [region, setRegion] = useState<Region | null>(null);
+  const [coords, setCoords] = useState<{ latitude: number; longitude: number } | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== 'granted') return;
+      const loc = await Location.getCurrentPositionAsync({});
+      const { latitude, longitude } = loc.coords;
+      setCoords({ latitude, longitude });
+      setRegion({
+        latitude, longitude,
+        latitudeDelta: 0.01, longitudeDelta: 0.01
+      });
+      setTimeout(() => {
+        mapRef.current?.animateToRegion({
+          latitude, longitude,
+          latitudeDelta: 0.01, longitudeDelta: 0.01
+        }, 600);
+      }, 300);
+    })();
+  }, []);
+
+  return (
+    <View style={{ flex: 1 }}>
+      <MapView
+        ref={mapRef}
+        style={{ flex: 1 }}
+        showsUserLocation
+        showsMyLocationButton={false}
+        initialRegion={region ?? { latitude: 41.3275, longitude: 19.8187, latitudeDelta: 0.05, longitudeDelta: 0.05 }}
+      >
+        {coords && highlight && (
+          <Circle
+            center={coords}
+            radius={highlight.radius}
+            strokeColor={highlight.color.replace('55', 'AA')}
+            fillColor={highlight.color}
+            strokeWidth={2}
+          />
+        )}
+      </MapView>
+
+      <Pressable style={styles.fab} onPress={() => nav.navigate('CreateNotificationModal')}>
+        <Text style={styles.fabPlus}>＋</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  fab: {
+    position: 'absolute', right: 16, bottom: 28,
+    width: 56, height: 56, borderRadius: 28,
+    backgroundColor: '#1E63FF', alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 10, shadowOffset: { width: 0, height: 6 }
+  },
+  fabPlus: { color: '#fff', fontSize: 28, fontWeight: '700', marginTop: -2 }
+});

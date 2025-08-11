@@ -1,0 +1,133 @@
+import React, { useCallback, useMemo, useState } from 'react';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import MapView, { Marker, Circle, Region } from 'react-native-maps';
+import { Ionicons } from '@expo/vector-icons';
+
+import useLocation from '../../hooks/useLocation';
+import { useTheme } from '../../context/ThemeContext';
+import { moodColor, Mood } from '../../utils/mood';
+import { useMood } from '../../context/MoodContext';
+import MoodShareModal from '../../components/modules/Mood/MoodShareModal';
+
+type Pin = {
+  id: string;
+  lat: number;
+  lng: number;
+  mood: Mood;
+  note?: string;
+  ts: number;
+};
+
+const MapScreen: React.FC = () => {
+  const { themeColors } = useTheme();
+  const { location } = useLocation();
+  const { setMood, setNote } = useMood();
+  const [pins, setPins] = useState<Pin[]>([]);
+  const [shareOpen, setShareOpen] = useState(false);
+
+  const region: Region | undefined = useMemo(() => {
+    if (!location) return undefined;
+    return {
+      latitude: location.coords.latitude,
+      longitude: location.coords.longitude,
+      latitudeDelta: 0.015,
+      longitudeDelta: 0.0121,
+    };
+  }, [location]);
+
+  const onSubmitMood = useCallback((m: Mood, note?: string) => {
+    setMood(m);
+    setNote(note);
+    if (!location) return;
+
+    const p: Pin = {
+      id: String(Date.now()),
+      lat: location.coords.latitude,
+      lng: location.coords.longitude,
+      mood: m,
+      note,
+      ts: Date.now(),
+    };
+    setPins(prev => [p, ...prev]);
+  }, [location, setMood, setNote]);
+
+  return (
+    <View style={styles.container}>
+      {!!region && (
+        <MapView
+          style={StyleSheet.absoluteFillObject}
+          initialRegion={region}
+          showsUserLocation
+          showsMyLocationButton={false}
+          rotateEnabled={false}
+          toolbarEnabled={false}
+        >
+          {/* rrethi i gjendjes së fundit (nëse ka pin të fundit) */}
+          {pins.length > 0 && (
+            <Circle
+              center={{ latitude: pins[0].lat, longitude: pins[0].lng }}
+              radius={220}
+              fillColor={moodColor(pins[0].mood) + '33'}
+              strokeColor={moodColor(pins[0].mood)}
+              strokeWidth={1.5}
+            />
+          )}
+          {pins.map(p => (
+            <Marker
+              key={p.id}
+              coordinate={{ latitude: p.lat, longitude: p.lng }}
+              title={`Mood: ${p.mood}`}
+              description={p.note}
+              pinColor={moodColor(p.mood)}
+            />
+          ))}
+        </MapView>
+      )}
+
+      {/* overlay – mos prek tab bar-in */}
+      <View pointerEvents="box-none" style={styles.overlay}>
+        <TouchableOpacity
+          activeOpacity={0.9}
+          onPress={() => setShareOpen(true)}
+          style={[styles.fab, { backgroundColor: themeColors.colors.primary }]}
+        >
+          <Ionicons name="add" size={28} color="#fff" />
+        </TouchableOpacity>
+      </View>
+
+      <MoodShareModal
+        visible={shareOpen}
+        onClose={() => setShareOpen(false)}
+        onSubmit={(mood, note) => {
+          onSubmitMood(mood as Mood, note);
+          setShareOpen(false);
+        }}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#fff' },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: 'flex-end',
+    alignItems: 'flex-end',
+    paddingRight: 16,
+    paddingBottom: 100, // lë hapësirë mbi tab bar
+  },
+  fab: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+  },
+});
+
+export default MapScreen;

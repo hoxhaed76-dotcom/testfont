@@ -1,0 +1,14 @@
+{
+  "home": {
+    "pulseTitle": "Zone Pulse",
+    "pulseSubtitle": "Prek për të parë zonën në hartë",
+    "emoTitle": "Emo Zone",
+    "emoSubtitle": "Prek për të parë zonën tënde emocionale",
+    "share": "Ndaj si ndihesh"
+  },
+  "settings": {
+    "language": "Gjuha",
+    "darkMode": "Mënyra e errët",
+    "contacts": "Kontaktet"
+  }
+}
